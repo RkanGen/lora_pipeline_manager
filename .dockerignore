@@ -1,0 +1,117 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+*.md
+!README.md
+
+# Python cache
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+data/datasets/*
+!data/datasets/.gitkeep
+outputs/*
+!outputs/.gitkeep
+logs/*
+!logs/.gitkeep
+mlruns/*
+!mlruns/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+*.log
+
+# Model files (too large)
+*.bin
+*.pt
+*.pth
+*.onnx
+*.pb
+
+# Data files
+*.csv
+*.json
+*.txt
+*.parquet
+!requirements.txt
+
+# Documentation
+docs/_build/
+*.rst
+CHANGELOG.md
+CONTRIBUTING.md
+LICENSE
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+docker-compose.prod.yml
+
+# Testing
+tests/__pycache__/
+.pytest_cache/
+test_results/
+coverage.xml
+.coverage
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Cache directories
+.cache/
+*.cache
+node_modules/
+
+# Backup files
+*.bak
+*.backup
+backups/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Archives
+*.zip
+*.tar.gz
+*.tgz
+*.rar

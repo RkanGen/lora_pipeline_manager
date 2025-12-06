@@ -1,0 +1,103 @@
+# LoRA/SFT Pipeline Configuration
+
+# Model Configuration
+model:
+  name: "gpt2-medium"  # 355M parameters
+  # Alternative options:
+  # - "microsoft/phi-2" (2.7B parameters)
+  # - "EleutherAI/pythia-1.4b"
+  # - "stabilityai/stablelm-base-alpha-3b"
+  tokenizer_name: "gpt2-medium"
+  max_length: 512
+  use_flash_attention: true
+  load_in_4bit: true
+  device_map: "auto"
+
+# Dataset Configuration
+dataset:
+  name: "imdb"  # Hugging Face dataset
+  # Alternative options:
+  # - "ag_news" (news classification)
+  # - "yelp_review_full" (restaurant reviews)
+  # - "emotion" (emotion classification)
+  split_ratio:
+    train: 0.8
+    validation: 0.1
+    test: 0.1
+  preprocessing:
+    remove_html: true
+    lowercase: false
+    max_samples: null  # null for full dataset
+
+# LoRA Configuration
+lora:
+  enabled: true
+  r: 16  # LoRA rank
+  lora_alpha: 32  # LoRA alpha
+  target_modules:
+    - "c_attn"  # GPT-2 specific attention modules
+    - "c_proj"
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# Training Configuration
+training:
+  output_dir: "./outputs"
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  max_grad_norm: 1.0
+  
+  # Optimization
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  optim: "paged_adamw_32bit"
+  
+  # Evaluation
+  evaluation_strategy: "steps"
+  eval_steps: 100
+  save_strategy: "steps"
+  save_steps: 100
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  
+  # Logging
+  logging_steps: 10
+  logging_first_step: true
+  report_to: ["mlflow"]
+
+# MLflow Configuration
+mlflow:
+  tracking_uri: "http://mlflow:5000"
+  experiment_name: "lora-finetuning"
+  artifact_location: "s3://mlflow-artifacts"  # or "./mlruns" for local
+  registered_model_name: "gpt2-lora-sentiment"
+  
+# 4-bit Quantization Config
+quantization:
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "float16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 2
+  reload: false
+  log_level: "info"
+
+# Storage Configuration
+storage:
+  type: "local"  # or "s3"
+  local_path: "./data"
+  s3_bucket: "lora-pipeline-data"
+  s3_region: "us-east-1"
